@@ -1,0 +1,20 @@
+name: seal-build
+on:
+  workflow_dispatch:
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 9.5.0
+          cache: npm
+      - run: node --version && npm --version
+      - run: npm install --ignore-scripts
+      - run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domutils-1.7.0.tgz
+          path: domutils-1.7.0.tgz
